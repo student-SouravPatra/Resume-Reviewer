@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume Reviewer - AI-powered resume analysis with scoring, job matching, and professional feedback">
+    <title>Resume Reviewer | Top 1% Developer Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+</head>
+<body>
+    <!-- Skip to content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2l8-5.33v4.67zM6 11c0-2.21 1.79-4 4-4s4 1.79 4 4-1.79 4-4 4-4-1.79-4-4zm0 2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                <span>Resume Reviewer</span>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Dark Mode">
+                    <svg class="icon theme-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.42 2.26-2.25 0-4.31-1.47-5.23-3.57 1.68-.37 2.97-1.87 2.97-3.61 0-1.01-.25-1.99-.72-2.92-.02-.22-.06-.43-.06-.67 0-1.61 1.31-2.92 2.92-2.92 1.61 0 2.92 1.31 2.92 2.92A2.92 2.92 0 0 1 12 19.54c-1.61 0-2.92-1.31-2.92-2.92 0-.24.04-.47.06-.7.47-.95 1.25-1.83 2.26-2.26.44-.06.9-.1 1.36-.1z"/></svg>
+                </button>
+                <button id="export-btn" class="icon-btn" aria-label="Export review data" title="Export CSV/JSON">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 2c-4.3 0-8 2.8-8 6.3 0 1.1.2 2.2.6 3.2l-3.1 3.1 1.4 1.4L12 11l4.1 4.1 1.4-1.4-3.1-3.1c.4 1 .6 2.1.6 3.2 0 3.5-3.7 6.3-8 6.3S4 15.8 4 12.3c0-2.8 2.2-5.1 5-6.1V2z"/><path fill="none" d="M0 0h24v24H0z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <div class="stat-value" id="overallScore">--</div>
+                <div class="stat-label">Overall Score</div>
+                <div class="stat-desc">out of 10</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="matchPercentage">--</div>
+                <div class="stat-label">Job Match</div>
+                <div class="stat-desc">percentage match</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="wordCount">--</div>
+                <div class="stat-label">Word Count</div>
+                <div class="stat-desc">in your resume</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="missingSections">--</div>
+                <div class="stat-label">Missing Sections</div>
+                <div class="stat-desc">sections to add</div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Resume Section -->
+        <section class="add-section">
+            <div class="add-card">
+                <h2>📄 Paste Your Resume</h2>
+                <p class="field-help">Paste your resume text below. You can also paste a job description to get a match score.</p>
+                <div class="input-group">
+                    <div class="field-wrapper full-width">
+                        <label for="resumeText" class="field-label">Resume Text <span class="required">*</span></label>
+                        <textarea id="resumeText" rows="6" placeholder="Paste your full resume text here..." required aria-required="true"></textarea>
+                        <span class="field-error" id="resumeError"></span>
+                    </div>
+                    <div class="field-wrapper full-width">
+                        <label for="jobDescription" class="field-label">Job Description (Optional)</label>
+                        <textarea id="jobDescription" rows="4" placeholder="Paste the job description to get a match score..." required aria-required="true"></textarea>
+                        <span class="field-error" id="jobError"></span>
+                    </div>
+                    <div class="field-wrapper">
+                        <label for="userName" class="field-label">Your Name (Optional)</label>
+                        <input type="text" id="userName" placeholder="John Doe">
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+                    <button id="analyzeBtn" class="btn-primary" type="button">Analyze Resume</button>
+                </div>
+                <div id="analysisFeedback" class="feedback"></div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display:none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>📊 Review Results</h2>
+                    <div class="controls">
+                        <button id="downloadCSV" class="btn-outline" type="button">📥 Download CSV</button>
+                        <button id="downloadJSON" class="btn-outline" type="button">📥 Download JSON</button>
+                        <button id="clearResults" class="btn-danger" type="button">Clear Results</button>
+                    </div>
+                </div>
+
+                <!-- Score Badge -->
+                <div class="score-card">
+                    <div class="score-display">
+                        <span class="score-number" id="finalScore">0</span>
+                        <span class="score-out-of">/ 10</span>
+                    </div>
+                    <div class="score-label" id="scoreLabel">Analyze your resume to see your score</div>
+                    <div class="score-breakdown" id="scoreBreakdown"></div>
+                </div>
+
+                <!-- Section Scores -->
+                <div class="section-scores">
+                    <h3>Section Breakdown</h3>
+                    <div class="section-grid" id="sectionGrid"></div>
+                </div>
+
+                <!-- Missing Sections -->
+                <div class="missing-sections" id="missingSectionsContainer">
+                    <h3>⚠️ Missing Sections</h3>
+                    <div id="missingSectionsList"></div>
+                </div>
+
+                <!-- AI Feedback -->
+                <div class="ai-feedback-card">
+                    <h3>🤖 AI-Powered Feedback</h3>
+                    <div id="aiFeedbackList"></div>
+                </div>
+
+                <!-- Keywords -->
+                <div class="keywords-card">
+                    <h3>🔑 Keyword Analysis</h3>
+                    <div class="keyword-grid" id="keywordGrid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 <strong>Sourav Patra</strong> - Top 1% Developer</p>
+            <p>Built with ❤️ using Vibe Coding | Professional-grade features | Accessible for developers worldwide</p>
+            <div class="footer-links">
+                <a href="https://github.com/student-SouravPatra" target="_blank" rel="noopener">GitHub Profile</a>
+                <a href="https://github.com/student-SouravPatra/Resume-Reviewer" target="_blank" rel="noopener">Source Code</a>
+                <a href="https://student-souravpatra.github.io/Resume-Reviewer/" target="_blank" rel="noopener">Live Demo</a>
+                <a href="https://instagram.com/codingdil" target="_blank" rel="noopener">@codingdil</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
